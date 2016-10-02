@@ -11,11 +11,14 @@ When the project has been loaded we do the following.
 1. Create a Sript with the Name Circle.cs with the following content.
 
 ```cs
-using UnityEngine;
+sing UnityEngine;
 using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
 public class Circle : MonoBehaviour {
+
+	[Range(0, 100)]
+	public float bounceImpulseForce = 100;
 
 	Rigidbody2D rb;
 
@@ -29,9 +32,10 @@ public class Circle : MonoBehaviour {
 
 		Debug.DrawRay(contact.point, contact.normal, Color.green, 3f);
 
-		rb.AddForce(contact.normal * 100, ForceMode2D.Impulse);
+		rb.AddForce(contact.normal * bounceImpulseForce, ForceMode2D.Impulse);
 	}
 	
 }
-
 ```
+
+Now create a empty GameObject and add this script to it!
